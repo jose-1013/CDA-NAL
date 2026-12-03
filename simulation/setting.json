@@ -1,0 +1,43 @@
+{
+ "task": "색깔별 바구니 분류",
+ "n_objects": 8,
+ "shapes": [
+  "cube",
+  "cyl"
+ ],
+ "arms": {
+  "precise": {
+   "fmin": 2,
+   "fmax": 8,
+   "tint": [
+    0.6,
+    0.8,
+    1.0,
+    1
+   ]
+  },
+  "strong": {
+   "fmin": 25,
+   "fmax": 60,
+   "tint": [
+    1.0,
+    0.65,
+    0.3,
+    1
+   ]
+  }
+ },
+ "fragile_limit": 15.0,
+ "speeds": {
+  "slow": [
+   0.3,
+   0.6
+  ],
+  "fast": [
+   1.2,
+   5.0
+  ]
+ },
+ "attach": true,
+ "oracle_success": 1.0
+}
