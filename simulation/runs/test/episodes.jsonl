@@ -1,0 +1,1 @@
+{"correct": 7, "broken": 0, "lost": 0, "handoff": 0, "reneg": 3, "steps": 20517, "score": 0.773, "seed": 103, "cond": "rule", "rounds": 8, "sec": 381, "llm_calls": 138, "out_tok": 24532, "mem": 21, "fails": {"basket not reachable": 2, "item not available": 1}}

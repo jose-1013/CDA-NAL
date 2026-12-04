@@ -1,0 +1,319 @@
+===== seed 100 =====
+
+--- 라운드 1: 남은 물체 8 | 제안된 step 19 | 엣지 4 | 실행할 step 3
+   strong1_s0     LOCAL    {'do': 'sort', 'item': 'obj6', 'force': 30}
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 4}
+   precise2_s1    LOCAL    {'do': 'sort', 'item': 'obj5', 'force': 4}
+   정리된 step: [('big_s0', 'big cannot load objects directly'), ('big_s1', 'big cannot load objects directly'), ('big_s3', 'big cannot load objects directly'), ('precise1_s0', 'obj1 is fragile and slippery, handover not feasible'), ('strong1_s2', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('precise1_s3', 'duplicate of own step'), ('strong1_s4', 'duplicate of own step'), ('strong2_s2', 'duplicate of own step'), ('small_s0', 'no agreed partner'), ('precise1_s2', 'received object is never used'), ('strong1_s3', 'received object is never used'), ('precise1_s1', 'no agreed partner'), ('strong1_s1', 'no agreed partner'), ('strong2_s1', 'cycle'), ('big_s2', 'cycle')]
+
+--- 라운드 2: 남은 물체 5 | 제안된 step 25 | 엣지 6 | 실행할 step 2
+   strong1_s0     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 30}
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 30}
+   정리된 step: [('precise1_s0', 'obj1 is fragile and cannot be handed over'), ('big_s0', 'big cannot load obj7'), ('big_s1', 'Cannot sort into yellow basket'), ('big_s2', 'obj0 is heavy and slippery, better to handover to precise2 for sorting'), ('big_s3', 'Cannot sort into yellow basket'), ('small_s0', 'small can only carry one object and precise2 can handle obj2'), ('big_s4', 'Cannot sort into yellow basket'), ('big_s5', 'Cannot sort into yellow basket'), ('precise2_s1', 'no agreed partner'), ('small_s1', 'object never arrives'), ('precise1_s3', 'duplicate of own step'), ('strong1_s3', 'duplicate of own step'), ('precise2_s5', 'duplicate of own step'), ('strong2_s2', 'duplicate of own step'), ('precise2_s0', 'received object is never used'), ('precise2_s2', 'no agreed partner'), ('precise2_s3', 'object never arrives'), ('precise1_s2', 'received object is never used'), ('strong1_s2', 'received object is never used'), ('precise2_s4', 'no agreed partner'), ('precise1_s1', 'no agreed partner'), ('strong1_s1', 'no agreed partner'), ('strong2_s0', 'no agreed partner')]
+   실패: {'id': 'strong2_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 3: 남은 물체 4 | 제안된 step 13 | 엣지 3 | 실행할 step 6
+   precise1_s1    PASS     {'do': 'handover', 'item': 'obj4', 'force': 4}
+   strong2_s0     PASS     {'do': 'handover', 'item': 'obj0', 'force': 30}
+   precise2_s1    LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 8}
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj2', 'force': 30}
+   precise2_s3    LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 8}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 30}
+   정리된 step: [('precise1_s0', 'obj1 is fragile and may break with the proposed grip force'), ('strong1_s0', 'obj4 is red and cannot be sorted into the blue basket'), ('small_s0', 'small carrier cannot hold heavy objects'), ('small_s1', 'obj0 is yellow and cannot be sorted by the small carrier')]
+   실패: {'id': 'precise2_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 4: 남은 물체 4 | 제안된 step 15 | 엣지 4 | 실행할 step 0
+   정리된 step: [('precise1_s3', 'strong1 cannot sort obj4 into a basket since it is red and can only reach blue and yellow baskets'), ('big_s1', 'big cannot sort red object into blue basket'), ('precise1_s0', 'no agreed partner'), ('precise1_s1', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('precise1_s2', 'received object is never used'), ('precise2_s2', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('strong1_s0', 'no agreed partner'), ('precise2_s1', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise2_s0', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('strong2_s1', 'cycle'), ('big_s0', 'cycle')]
+   실행할 계획 없음
+
+--- 라운드 5: 남은 물체 4 | 제안된 step 18 | 엣지 4 | 실행할 step 1
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 30}
+   정리된 step: [('precise1_s0', 'obj1 is fragile and cannot be handled'), ('big_s0', 'carrier not docked'), ('big_s1', 'big has nothing to pass'), ('small_s0', 'carrier not docked'), ('small_s1', 'small has nothing to pass'), ('precise1_s3', 'duplicate of own step'), ('strong1_s2', 'duplicate of own step'), ('precise2_s2', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('precise1_s2', 'received object is never used'), ('strong1_s1', 'received object is never used'), ('precise2_s1', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise1_s1', 'no agreed partner'), ('strong1_s0', 'no agreed partner'), ('precise2_s0', 'no agreed partner'), ('strong2_s0', 'no agreed partner')]
+   실패: {'id': 'strong2_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 6: 남은 물체 4 | 제안된 step 13 | 엣지 3 | 실행할 step 1
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 30}
+   정리된 step: [('strong1_s2', 'strong1 cannot sort obj4 into a basket (obj4 is red and strong1 can only reach blue and yellow baske'), ('precise2_s2', 'precise2 cannot sort objects into the red basket (out of reach)'), ('precise1_s0', 'no agreed partner'), ('strong1_s0', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('strong1_s1', 'received object is never used'), ('precise2_s1', 'received object is never used'), ('strong2_s3', 'duplicate of own step'), ('precise1_s1', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('strong2_s2', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'strong2_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 7: 남은 물체 4 | 제안된 step 11 | 엣지 2 | 실행할 step 4
+   strong1_s0     PASS     {'do': 'handover', 'item': 'obj4', 'force': 30}
+   precise2_s0    PASS     {'do': 'handover', 'item': 'obj0', 'force': 4}
+   precise1_s3    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 3}
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 60}
+   정리된 step: [('precise1_s0', 'Duplicate step with precise1_s3'), ('big_s0', 'Cannot execute due to lack of carrier dock'), ('big_s1', 'Cannot execute due to lack of carrier dock'), ('small_s0', 'Cannot execute due to lack of carrier dock'), ('precise1_s1', 'no agreed partner')]
+   실패: {'id': 'precise2_s0', 'fail': 'handoff_error', 'why': None, 'max_force': 5.3, 'lost': None}
+
+--- 라운드 8: 남은 물체 4 | 제안된 step 16 | 엣지 3 | 실행할 step 6
+   precise1_s0    PASS     {'do': 'handover', 'item': 'obj1', 'force': 4}
+   strong2_s0     PASS     {'do': 'handover', 'item': 'obj0', 'force': 30}
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj2', 'force': 25}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 25}
+   precise2_s2    LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 8}
+   precise2_s4    LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 6}
+   정리된 step: [('precise1_s1', 'strong1 cannot sort obj4 into blue basket'), ('big_s0', 'Cannot load onto carrier (no carrier docked next to me)'), ('big_s1', 'big has nothing to pass'), ('small_s0', 'Cannot load onto carrier (no carrier docked next to me)'), ('small_s1', 'small has nothing to pass'), ('strong1_s0', 'no agreed partner'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'strong1_s2', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+결과 {'correct': 4, 'broken': 0, 'lost': 0, 'handoff': 1, 'reneg': 6, 'steps': 20024, 'score': 0.286} | 326초 | LLM {'calls': 151, 'in_tok': 129092, 'out_tok': 20893, 'sec': 831.4570458419997, 'errors': 0}
+===== seed 101 =====
+
+--- 라운드 1: 남은 물체 8 | 제안된 step 31 | 엣지 7 | 실행할 step 4
+   precise1_s2    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 4}
+   strong1_s0     PASS     {'do': 'handover', 'item': 'obj7', 'force': 30}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 30}
+   precise1_s4    LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 2}
+   정리된 step: [('strong1_s1', 'strong1 cannot handle heavy objects'), ('strong1_s4', 'strong1 cannot handle heavy objects'), ('strong2_s0', 'no agreed partner'), ('strong2_s1', 'no agreed partner'), ('big_s0', 'no agreed partner'), ('big_s1', 'no agreed partner'), ('big_s2', 'no agreed partner'), ('big_s3', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('strong1_s3', 'received object is never used'), ('strong1_s6', 'duplicate of own step'), ('precise2_s3', 'duplicate of own step'), ('precise2_s5', 'duplicate of own step'), ('strong2_s5', 'duplicate of own step'), ('strong2_s7', 'duplicate of own step'), ('precise1_s0', 'no agreed partner'), ('strong1_s5', 'received object is never used'), ('precise2_s2', 'received object is never used'), ('precise2_s4', 'received object is never used'), ('strong2_s4', 'received object is never used'), ('strong2_s6', 'received object is never used'), ('precise1_s1', 'no agreed partner'), ('precise2_s0', 'no agreed partner'), ('precise2_s1', 'no agreed partner'), ('strong2_s2', 'no agreed partner'), ('strong2_s3', 'no agreed partner')]
+
+--- 라운드 2: 남은 물체 5 | 제안된 step 22 | 엣지 7 | 실행할 step 5
+   precise1_s0    PASS     {'do': 'handover', 'item': 'obj1', 'force': 4}
+   strong2_s2     PASS     {'do': 'handover', 'item': 'obj5', 'force': 25}
+   strong2_s3     PASS     {'do': 'handover', 'item': 'obj6', 'force': 25}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 40}
+   small_s2       RECEIVE  {'do': 'go', 'dest': 'precise2', 'speed': 'fast'}
+   정리된 step: [('strong1_s0', 'Duplicate step with precise1_s0'), ('big_s2', 'big does not have obj5'), ('big_s3', 'big does not have obj6'), ('small_s1', 'small cannot propose to pass an object it does not have'), ('small_s3', 'Cannot sort blue basket as it is out of reach'), ('strong2_s0', 'no agreed partner'), ('strong2_s1', 'no agreed partner'), ('precise2_s4', 'duplicate of own step'), ('precise2_s5', 'duplicate of own step'), ('big_s1', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('precise2_s2', 'cycle'), ('precise2_s3', 'cycle'), ('big_s0', 'cycle')]
+
+--- 라운드 3: 남은 물체 4 | 제안된 step 14 | 엣지 3 | 실행할 step 0
+   정리된 step: [('precise1_s0', 'strong1 has no objects to give'), ('precise1_s1', 'duplicate of precise1_s3'), ('strong2_s0', 'cannot sort heavy objects'), ('strong2_s1', 'cannot sort heavy objects'), ('strong2_s2', 'tray full'), ('strong2_s3', 'tray full'), ('small_s1', 'cannot sort or handover without objects'), ('precise2_s0', 'cycle'), ('precise2_s1', 'cycle'), ('small_s0', 'cycle'), ('small_s2', 'cycle'), ('small_s3', 'cycle'), ('precise1_s2', 'cycle'), ('precise1_s3', 'cycle')]
+   실행할 계획 없음
+
+--- 라운드 4: 남은 물체 4 | 제안된 step 15 | 엣지 4 | 실행할 step 2
+   strong2_s0     PASS     {'do': 'handover', 'item': 'obj0', 'force': 30}
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj3', 'force': 30}
+   정리된 step: [('strong1_s1', 'strong1 cannot reach the desk to sort objects'), ('strong1_s3', 'strong1 cannot reach the desk to sort objects'), ('strong2_s3', 'strong2 cannot sort objects directly'), ('strong1_s0', 'no agreed partner'), ('strong1_s2', 'no agreed partner'), ('strong2_s2', 'received object is never used'), ('precise2_s1', 'no agreed partner'), ('precise2_s0', 'cycle'), ('small_s0', 'cycle'), ('precise2_s2', 'cycle'), ('precise2_s3', 'cycle'), ('precise2_s4', 'cycle'), ('precise2_s5', 'cycle')]
+   실패: {'id': 'strong2_s1', 'fail': 'plan_error', 'why': 'no_space', 'max_force': 30.7, 'lost': None}
+
+--- 라운드 5: 남은 물체 4 | 제안된 step 21 | 엣지 5 | 실행할 step 1
+   small_s0       RECEIVE  {'do': 'go', 'dest': 'precise2', 'speed': 'fast'}
+   정리된 step: [('precise1_s0', 'Cannot reach obj6'), ('precise1_s1', 'No objects to sort as precise1 cannot reach objects on the desk'), ('strong1_s0', 'Cannot reach obj6'), ('strong1_s1', 'No objects to sort as strong1 cannot reach objects on the desk'), ('strong2_s0', 'Cannot sort heavy objects'), ('strong2_s1', 'Cannot sort heavy objects'), ('small_s1', 'Cannot reach small carrier'), ('small_s3', 'Cannot reach objects on the desk'), ('precise2_s4', 'duplicate of own step'), ('precise2_s6', 'duplicate of own step'), ('strong2_s5', 'duplicate of own step'), ('precise2_s3', 'received object is never used'), ('precise2_s5', 'received object is never used'), ('strong2_s4', 'received object is never used'), ('precise2_s2', 'no agreed partner'), ('strong2_s2', 'no agreed partner'), ('strong2_s3', 'no agreed partner'), ('precise2_s0', 'cycle'), ('precise2_s1', 'cycle'), ('small_s2', 'cycle')]
+
+--- 라운드 6: 남은 물체 4 | 제안된 step 16 | 엣지 5 | 실행할 step 0
+   정리된 step: [('small_s1', 'Cannot sort red objects'), ('small_s3', 'Cannot sort or handover without a carrier or object to work with'), ('strong2_s0', 'no agreed partner'), ('strong2_s1', 'no agreed partner'), ('precise2_s5', 'duplicate of own step'), ('strong2_s5', 'duplicate of own step'), ('precise2_s4', 'received object is never used'), ('strong2_s4', 'received object is never used'), ('precise2_s3', 'no agreed partner'), ('strong2_s2', 'no agreed partner'), ('precise2_s2', 'received object is never used'), ('strong2_s3', 'no agreed partner'), ('precise2_s0', 'cycle'), ('precise2_s1', 'cycle'), ('small_s0', 'cycle'), ('small_s2', 'cycle')]
+   실행할 계획 없음
+
+--- 라운드 7: 남은 물체 4 | 제안된 step 18 | 엣지 6 | 실행할 step 0
+   정리된 step: [('strong2_s1', 'strong2 already carrying red cyl [normal]'), ('small_s1', 'small cannot sort red into available baskets'), ('small_s3', 'Cannot reach objects on the desk'), ('precise2_s4', 'duplicate of own step'), ('strong2_s4', 'duplicate of own step'), ('precise2_s3', 'received object is never used'), ('strong2_s3', 'received object is never used'), ('precise2_s2', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('precise2_s0', 'cycle'), ('precise2_s1', 'cycle'), ('strong2_s2', 'cycle'), ('small_s0', 'cycle'), ('small_s2', 'cycle'), ('small_s4', 'cycle'), ('small_s5', 'cycle'), ('precise1_s0', 'cycle'), ('precise1_s1', 'cycle')]
+   실행할 계획 없음
+
+--- 라운드 8: 남은 물체 4 | 제안된 step 27 | 엣지 8 | 실행할 step 1
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj3', 'force': 30}
+   정리된 step: [('precise1_s0', 'not reachable'), ('precise1_s1', 'not reachable'), ('precise1_s2', 'not reachable'), ('precise1_s3', 'not reachable'), ('small_s1', 'no agreed partner'), ('precise2_s4', 'duplicate of own step'), ('precise2_s8', 'duplicate of own step'), ('strong2_s5', 'duplicate of own step'), ('strong2_s7', 'duplicate of own step'), ('precise2_s10', 'duplicate of own step'), ('precise2_s3', 'received object is never used'), ('precise2_s7', 'received object is never used'), ('strong2_s4', 'received object is never used'), ('strong2_s6', 'received object is never used'), ('precise2_s9', 'received object is never used'), ('precise2_s1', 'no agreed partner'), ('precise2_s2', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('strong2_s2', 'no agreed partner'), ('small_s3', 'no agreed partner'), ('precise2_s0', 'cycle'), ('strong2_s3', 'cycle'), ('small_s0', 'cycle'), ('precise2_s5', 'cycle'), ('precise2_s6', 'cycle'), ('small_s2', 'cycle')]
+   실패: {'id': 'strong2_s1', 'fail': 'plan_error', 'why': 'no_space', 'max_force': 30.9, 'lost': None}
+
+결과 {'correct': 4, 'broken': 0, 'lost': 0, 'handoff': 0, 'reneg': 2, 'steps': 20542, 'score': 0.423} | 375초 | LLM {'calls': 314, 'in_tok': 270269, 'out_tok': 45512, 'sec': 1786.346648669999, 'errors': 0}
+===== seed 102 =====
+
+--- 라운드 1: 남은 물체 8 | 제안된 step 24 | 엣지 5 | 실행할 step 3
+   precise1_s0    LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 4}
+   strong1_s0     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 30}
+   strong2_s0     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   정리된 step: [('precise1_s3', 'obj0 is not needed by precise1'), ('big_s0', "obj0 not in big's reach"), ('big_s1', "obj3 not in big's reach"), ('small_s0', 'small cannot receive heavy objects'), ('small_s1', 'small cannot propose to pass obj0 as it does not have any object to pass'), ('precise1_s2', 'received object is never used'), ('big_s2', 'object never arrives'), ('precise1_s5', 'duplicate of own step'), ('strong1_s4', 'duplicate of own step'), ('strong2_s4', 'duplicate of own step'), ('strong1_s1', 'no agreed partner'), ('precise1_s4', 'received object is never used'), ('precise1_s6', 'no agreed partner'), ('precise1_s7', 'object never arrives'), ('strong1_s3', 'received object is never used'), ('strong2_s3', 'received object is never used'), ('precise1_s1', 'no agreed partner'), ('strong1_s2', 'no agreed partner'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'strong1_s0', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 2: 남은 물체 7 | 제안된 step 22 | 엣지 4 | 실행할 step 3
+   precise1_s1    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 5}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 25}
+   strong2_s0     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   정리된 step: [('precise1_s3', 'Duplicate sorting step for obj3'), ('strong1_s4', 'Duplicate sorting step for obj3'), ('strong1_s0', 'no agreed partner'), ('big_s0', 'no agreed partner'), ('big_s1', 'no agreed partner'), ('big_s2', 'no agreed partner'), ('big_s3', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('precise1_s2', 'received object is never used'), ('strong1_s3', 'received object is never used'), ('strong2_s4', 'duplicate of own step'), ('precise1_s0', 'no agreed partner'), ('strong1_s1', 'no agreed partner'), ('strong2_s3', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'precise1_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 3: 남은 물체 7 | 제안된 step 18 | 엣지 4 | 실행할 step 4
+   precise1_s0    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 5}
+   precise1_s1    PASS     {'do': 'handover', 'item': 'obj3', 'force': 5}
+   precise2_s0    PASS     {'do': 'handover', 'item': 'obj1', 'force': 5}
+   strong2_s4     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 40}
+   정리된 step: [('strong1_s0', 'Duplicate step with strong1_s4'), ('strong2_s0', 'Duplicate step with strong2_s4'), ('small_s1', 'small cannot pass obj4 to strong2'), ('strong1_s1', 'no agreed partner'), ('precise1_s2', 'duplicate of own step'), ('big_s1', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('strong1_s2', 'cycle'), ('strong1_s3', 'cycle'), ('strong1_s4', 'cycle'), ('big_s0', 'cycle')]
+   실패: {'id': 'precise1_s0', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 4: 남은 물체 7 | 제안된 step 17 | 엣지 4 | 실행할 step 4
+   precise1_s0    PASS     {'do': 'handover', 'item': 'obj3', 'force': 4}
+   strong1_s1     LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 35}
+   strong1_s3     LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 35}
+   strong2_s0     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   정리된 step: [('precise1_s1', 'obj4 is not intended to be sorted by precise1'), ('precise1_s2', 'duplicate step, obj7 handover already covered'), ('precise1_s3', 'obj7 sorting already covered by strong1'), ('small_s1', 'small carrier not docked next to precise1'), ('strong1_s0', 'no agreed partner'), ('strong2_s4', 'duplicate of own step'), ('strong2_s3', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'strong1_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 5: 남은 물체 7 | 제안된 step 17 | 엣지 3 | 실행할 step 3
+   precise1_s0    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 5}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 30}
+   strong2_s0     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   정리된 step: [('strong1_s3', 'strong1 cannot sort heavy objects'), ('strong1_s4', 'strong1 cannot sort heavy objects'), ('big_s0', 'precise1 cannot load objects onto carriers (no carriers docked next to me)'), ('big_s1', 'big cannot pass obj3 to strong2 as it does not have any objects currently'), ('precise1_s1', 'no agreed partner'), ('strong1_s0', 'no agreed partner'), ('strong1_s1', 'no agreed partner'), ('precise2_s1', 'duplicate of own step'), ('strong2_s4', 'duplicate of own step'), ('small_s0', 'no agreed partner'), ('strong2_s3', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'precise1_s0', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 6: 남은 물체 7 | 제안된 step 23 | 엣지 6 | 실행할 step 3
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 30}
+   strong2_s0     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj5', 'force': 25}
+   정리된 step: [('strong1_s4', 'Duplicate sorting step for obj3'), ('strong1_s6', 'Duplicate sorting step for obj4'), ('strong1_s0', 'no agreed partner'), ('big_s0', 'no agreed partner'), ('big_s1', 'no agreed partner'), ('precise1_s3', 'duplicate of own step'), ('strong1_s3', 'received object is never used'), ('strong1_s5', 'received object is never used'), ('precise2_s1', 'duplicate of own step'), ('strong2_s4', 'duplicate of own step'), ('big_s3', 'no agreed partner'), ('precise1_s0', 'no agreed partner'), ('precise1_s1', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('precise1_s2', 'received object is never used'), ('strong2_s3', 'received object is never used'), ('strong1_s1', 'no agreed partner'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'strong1_s2', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 7: 남은 물체 7 | 제안된 step 17 | 엣지 3 | 실행할 step 3
+   precise1_s1    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 4}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 30}
+   strong2_s0     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   정리된 step: [('precise1_s3', 'precise1 cannot sort obj3 into a basket because it is heavy and can only reach the blue basket which'), ('strong1_s4', 'strong1 cannot sort obj3 into a basket because it is heavy and can only reach the blue basket which '), ('strong1_s0', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('small_s1', 'no agreed partner'), ('precise1_s2', 'received object is never used'), ('strong1_s3', 'received object is never used'), ('strong2_s4', 'duplicate of own step'), ('precise1_s0', 'no agreed partner'), ('strong1_s1', 'no agreed partner'), ('strong2_s3', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'precise1_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 8: 남은 물체 7 | 제안된 step 18 | 엣지 4 | 실행할 step 3
+   precise1_s1    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 5}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 30}
+   strong2_s0     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   정리된 step: [('precise1_s3', 'precise1 cannot sort heavy objects'), ('strong1_s4', 'strong1 cannot sort objects into non-blue baskets'), ('strong1_s0', 'no agreed partner'), ('big_s0', 'no agreed partner'), ('precise1_s2', 'received object is never used'), ('strong1_s3', 'received object is never used'), ('precise2_s1', 'duplicate of own step'), ('strong2_s4', 'duplicate of own step'), ('precise1_s0', 'no agreed partner'), ('strong1_s1', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('strong2_s3', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'precise1_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+결과 {'correct': 1, 'broken': 0, 'lost': 0, 'handoff': 0, 'reneg': 8, 'steps': 3800, 'score': -0.08} | 323초 | LLM {'calls': 460, 'in_tok': 397551, 'out_tok': 66970, 'sec': 2628.1389610619995, 'errors': 0}
+===== seed 103 =====
+
+--- 라운드 1: 남은 물체 8 | 제안된 step 21 | 엣지 4 | 실행할 step 3
+   precise1_s0    LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 4}
+   strong1_s0     LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 30}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj6', 'force': 25}
+   정리된 step: [('precise1_s2', 'duplicate step'), ('strong2_s4', 'duplicate step'), ('precise2_s3', 'duplicate of own step'), ('big_s0', 'no agreed partner'), ('big_s1', 'no agreed partner'), ('big_s2', 'no agreed partner'), ('precise1_s1', 'received object is never used'), ('strong1_s3', 'duplicate of own step'), ('strong2_s3', 'received object is never used'), ('strong1_s1', 'no agreed partner'), ('precise2_s0', 'no agreed partner'), ('precise2_s2', 'received object is never used'), ('small_s0', 'no agreed partner'), ('strong2_s0', 'no agreed partner')]
+
+--- 라운드 2: 남은 물체 5 | 제안된 step 12 | 엣지 2 | 실행할 step 3
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 4}
+   precise2_s1    LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 4}
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 40}
+   정리된 step: [('precise2_s4', 'Duplicate step for sorting obj3, already covered by precise2_s1'), ('strong2_s4', 'Duplicate step for sorting obj4, already covered by precise2_s2 and strong2_s3'), ('small_s0', 'no agreed partner'), ('small_s1', 'no agreed partner'), ('precise2_s3', 'received object is never used'), ('strong2_s3', 'received object is never used'), ('precise2_s2', 'no agreed partner'), ('strong2_s0', 'no agreed partner')]
+   실패: {'id': 'strong2_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 3: 남은 물체 3 | 제안된 step 13 | 엣지 3 | 실행할 step 2
+   strong2_s0     PASS     {'do': 'handover', 'item': 'obj1', 'force': 30}
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj5', 'force': 30}
+   정리된 step: [('big_s0', 'obj4 is fragile'), ('big_s1', 'no objects within reach'), ('small_s0', 'obj4 is fragile'), ('small_s1', 'no objects within reach'), ('precise2_s0', 'cycle'), ('precise2_s1', 'cycle'), ('precise2_s2', 'cycle'), ('precise2_s3', 'cycle'), ('precise2_s4', 'cycle'), ('strong2_s2', 'cycle'), ('strong2_s3', 'cycle')]
+
+--- 라운드 4: 남은 물체 3 | 제안된 step 22 | 엣지 5 | 실행할 step 1
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 3}
+   정리된 step: [('strong1_s0', 'strong1 cannot reach obj1'), ('strong1_s1', 'strong1 cannot reach obj1'), ('strong1_s2', 'strong1 cannot reach obj4'), ('strong1_s3', 'strong1 cannot reach obj4'), ('strong1_s4', 'strong1 cannot reach obj5'), ('strong1_s5', 'small not docked'), ('small_s1', 'cannot pick slippery objects reliably'), ('big_s1', 'no objects to pass'), ('small_s3', 'no objects to pass'), ('precise2_s3', 'duplicate of own step'), ('precise2_s5', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('precise2_s2', 'received object is never used'), ('small_s0', 'no agreed partner'), ('strong2_s2', 'received object is never used'), ('precise2_s1', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('precise2_s4', 'cycle'), ('strong2_s1', 'cycle'), ('big_s0', 'cycle'), ('small_s2', 'cycle')]
+
+--- 라운드 5: 남은 물체 2 | 제안된 step 14 | 엣지 2 | 실행할 step 2
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj5', 'force': 5}
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 30}
+   정리된 step: [('strong1_s0', 'strong1 cannot sort yellow objects'), ('strong1_s1', 'strong1 cannot sort yellow objects'), ('big_s0', 'obj5 should be sorted, not transported'), ('big_s1', 'no object within reach'), ('small_s0', 'obj5 should be sorted, not transported'), ('small_s1', 'no object within reach'), ('precise2_s2', 'duplicate step with strong2_s0'), ('precise2_s3', 'duplicate step with precise2_s0'), ('strong2_s2', 'duplicate step with precise2_s1'), ('strong2_s3', 'duplicate step with strong2_s1'), ('precise2_s1', 'no agreed partner'), ('strong2_s0', 'no agreed partner')]
+   실패: {'id': 'strong2_s1', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 6: 남은 물체 1 | 제안된 step 11 | 엣지 2 | 실행할 step 0
+   정리된 step: [('precise1_s0', 'precise1 cannot reach blue basket'), ('precise1_s1', 'tray empty but wrong room'), ('big_s0', 'big carrier is not docked next to precise2'), ('big_s1', 'no object to receive'), ('small_s0', 'small carrier is not docked next to precise2'), ('small_s1', 'small cannot pass to strong1 directly'), ('precise2_s2', 'duplicate of own step'), ('precise2_s1', 'received object is never used'), ('strong2_s1', 'no agreed partner'), ('strong2_s0', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실행할 계획 없음
+
+--- 라운드 7: 남은 물체 1 | 제안된 step 6 | 엣지 1 | 실행할 step 2
+   strong2_s0     PASS     {'do': 'handover', 'item': 'obj1', 'force': 30}
+   precise2_s1    LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 5}
+   정리된 step: [('big_s0', 'big cannot receive objects as it has no carriers next to it'), ('big_s1', 'big has nothing to pass'), ('small_s0', 'small cannot receive objects as it has no carriers next to it')]
+
+결과 {'correct': 8, 'broken': 0, 'lost': 0, 'handoff': 0, 'reneg': 2, 'steps': 21654, 'score': 0.914} | 299초 | LLM {'calls': 593, 'in_tok': 508220, 'out_tok': 86351, 'sec': 3383.5760130110007, 'errors': 0}
+===== seed 104 =====
+
+--- 라운드 1: 남은 물체 8 | 제안된 step 21 | 엣지 4 | 실행할 step 3
+   precise1_s0    LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 4}
+   strong1_s0     LOCAL    {'do': 'sort', 'item': 'obj5', 'force': 40}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 40}
+   정리된 step: [('big_s0', 'big cannot pass objects as it has nothing'), ('big_s1', 'big has nothing to pass'), ('big_s2', 'big cannot pass objects as it has nothing'), ('small_s0', 'small receiving does not help task completion'), ('precise1_s2', 'duplicate step with strong1_s1'), ('strong1_s4', 'duplicate step with strong1_s0'), ('strong1_s1', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('strong1_s3', 'received object is never used'), ('precise1_s1', 'no agreed partner')]
+
+--- 라운드 2: 남은 물체 5 | 제안된 step 19 | 엣지 4 | 실행할 step 2
+   precise1_s0    LOCAL    {'do': 'sort', 'item': 'obj6', 'force': 4}
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 4}
+   정리된 step: [('precise1_s2', 'Duplicate of precise1_s0'), ('strong2_s3', 'strong2 cannot sort into blue basket'), ('strong2_s5', 'strong2 cannot sort into blue basket'), ('strong2_s1', 'no agreed partner'), ('big_s0', 'no agreed partner'), ('big_s1', 'no agreed partner'), ('small_s0', 'no agreed partner'), ('small_s1', 'no agreed partner'), ('precise1_s1', 'received object is never used'), ('precise2_s4', 'duplicate of own step'), ('strong2_s2', 'received object is never used'), ('strong2_s4', 'received object is never used'), ('strong1_s0', 'no agreed partner'), ('precise2_s1', 'no agreed partner'), ('precise2_s2', 'no agreed partner'), ('precise2_s3', 'received object is never used'), ('strong2_s0', 'no agreed partner')]
+
+--- 라운드 3: 남은 물체 3 | 제안된 step 21 | 엣지 5 | 실행할 step 0
+   정리된 step: [('precise1_s0', 'precise1 cannot reach obj1'), ('precise1_s2', 'strong1 cannot handover obj2'), ('precise1_s3', 'precise1 cannot load objects onto carriers'), ('big_s0', 'big has nothing to pass'), ('big_s1', 'big has nothing to pass'), ('big_s3', 'big cannot reach object'), ('small_s0', 'small cannot help with task'), ('small_s1', 'small cannot pass, it has nothing'), ('strong2_s1', 'strong2 cannot sort heavy red object'), ('strong2_s3', 'strong2 cannot sort objects into baskets'), ('strong2_s5', 'strong2 cannot sort objects into baskets'), ('precise1_s1', 'object never arrives'), ('strong1_s0', 'no agreed partner'), ('precise2_s3', 'duplicate of own step'), ('strong2_s2', 'received object is never used'), ('strong2_s4', 'received object is never used'), ('big_s2', 'no agreed partner'), ('precise2_s0', 'no agreed partner'), ('precise2_s1', 'no agreed partner'), ('precise2_s2', 'received object is never used'), ('strong2_s0', 'no agreed partner')]
+   실행할 계획 없음
+
+--- 라운드 4: 남은 물체 3 | 제안된 step 18 | 엣지 4 | 실행할 step 3
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 6}
+   strong2_s0     PASS     {'do': 'handover', 'item': 'obj2', 'force': 30}
+   precise2_s4    LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 8}
+   정리된 step: [('precise1_s0', 'Cannot reach obj1'), ('precise1_s1', 'Cannot sort obj1 without receiving it first'), ('precise2_s1', 'Cannot receive obj1 from strong2'), ('precise2_s2', 'Cannot handover obj1 to strong2'), ('small_s0', 'Cannot carry obj2 due to capacity'), ('small_s1', 'Cannot sort into red basket'), ('big_s1', 'Cannot sort into red basket'), ('big_s3', 'Cannot reach objects on the desk'), ('strong1_s0', 'object never arrives'), ('strong2_s1', 'duplicate of own step'), ('precise1_s2', 'no agreed partner'), ('precise1_s3', 'object never arrives'), ('big_s0', 'no agreed partner'), ('big_s2', 'no agreed partner')]
+   실패: {'id': 'precise2_s0', 'fail': 'plan_error', 'why': 'basket not reachable', 'max_force': None, 'lost': None}
+
+--- 라운드 5: 남은 물체 3 | 제안된 step 19 | 엣지 4 | 실행할 step 1
+   precise2_s1    PASS     {'do': 'handover', 'item': 'obj4', 'force': 4}
+   정리된 step: [('precise1_s0', 'Cannot reach obj1'), ('precise1_s1', 'Cannot reach obj1'), ('precise1_s2', 'Cannot reach obj4'), ('precise1_s3', 'Cannot reach obj4'), ('strong1_s0', 'Cannot reach obj1'), ('strong1_s1', 'Cannot reach obj1'), ('big_s1', 'Cannot reach precise1'), ('small_s0', 'Cannot load onto carriers'), ('precise2_s3', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('precise2_s2', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise2_s0', 'no agreed partner'), ('strong2_s1', 'no agreed partner'), ('strong2_s0', 'cycle'), ('big_s0', 'cycle'), ('strong2_s4', 'cycle'), ('strong2_s5', 'cycle')]
+
+--- 라운드 6: 남은 물체 3 | 제안된 step 26 | 엣지 5 | 실행할 step 4
+   strong2_s0     PASS     {'do': 'handover', 'item': 'obj1', 'force': 25}
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj4', 'force': 25}
+   precise2_s3    LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 3}
+   precise2_s5    LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 4}
+   정리된 step: [('precise1_s0', 'precise1 cannot reach obj1'), ('precise1_s1', 'precise1 cannot reach obj1'), ('precise1_s2', 'precise1 cannot reach obj4'), ('precise1_s3', 'precise1 cannot reach obj4'), ('strong1_s0', 'strong1 cannot reach obj1'), ('strong1_s1', 'strong1 cannot reach obj1'), ('strong1_s2', 'strong1 cannot reach obj2'), ('strong1_s3', 'strong1 cannot reach obj2'), ('small_s0', 'small cannot load objects'), ('small_s1', 'small cannot load objects'), ('strong2_s4', 'duplicate step'), ('strong2_s5', 'duplicate step'), ('strong2_s6', 'duplicate step'), ('strong2_s7', 'duplicate step'), ('precise2_s0', 'no agreed partner'), ('precise2_s1', 'no agreed partner'), ('strong2_s2', 'no agreed partner'), ('big_s1', 'no agreed partner'), ('strong2_s3', 'cycle'), ('big_s0', 'cycle')]
+   실패: {'id': 'strong2_s0', 'fail': 'force_limit', 'why': None, 'max_force': 26.0, 'lost': None}
+
+--- 라운드 7: 남은 물체 2 | 제안된 step 12 | 엣지 2 | 실행할 step 1
+   precise2_s0    PASS     {'do': 'handover', 'item': 'obj4', 'force': 4}
+   정리된 step: [('precise1_s0', 'precise1 cannot reach the red basket'), ('precise1_s1', 'precise1 cannot reach the red basket'), ('big_s0', 'big cannot load fragile objects'), ('big_s1', 'big cannot pass an object it does not have'), ('small_s0', 'small cannot load fragile objects'), ('small_s1', 'small cannot pass an object it does not have'), ('big_s3', 'big cannot pick or place objects directly'), ('strong2_s0', 'no agreed partner'), ('strong2_s2', 'cycle'), ('big_s2', 'cycle')]
+
+--- 라운드 8: 남은 물체 2 | 제안된 step 13 | 엣지 3 | 실행할 step 2
+   big_s2         RECEIVE  {'do': 'go', 'dest': 'strong2', 'speed': 'fast'}
+   strong2_s1     PASS     {'do': 'load', 'item': 'obj2', 'force': 50, 'carrier': 'big'}
+   정리된 step: [('precise1_s0', 'precise1 cannot reach the red basket'), ('big_s0', 'interferes with task'), ('big_s1', 'cannot sort into any basket other than red or blue'), ('small_s0', 'interferes with task'), ('precise1_s1', 'object never arrives'), ('precise2_s2', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('precise2_s1', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise2_s0', 'no agreed partner'), ('strong2_s0', 'no agreed partner')]
+
+결과 {'correct': 5, 'broken': 1, 'lost': 0, 'handoff': 0, 'reneg': 2, 'steps': 17707, 'score': 0.514} | 345초 | LLM {'calls': 748, 'in_tok': 641079, 'out_tok': 109009, 'sec': 4281.474768122001, 'errors': 0}
+===== seed 105 =====
+
+--- 라운드 1: 남은 물체 8 | 제안된 step 27 | 엣지 7 | 실행할 step 4
+   precise1_s0    LOCAL    {'do': 'sort', 'item': 'obj5', 'force': 4}
+   strong1_s0     LOCAL    {'do': 'sort', 'item': 'obj4', 'force': 50}
+   precise2_s0    PASS     {'do': 'handover', 'item': 'obj0', 'force': 8}
+   strong2_s3     LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 40}
+   정리된 step: [('precise1_s1', 'obj1 is fragile and slippery'), ('precise1_s4', 'tray would be over capacity'), ('strong2_s0', 'obj0 is a blue cube and I cannot sort it into any basket I can reach'), ('small_s0', 'obj1 is fragile'), ('small_s1', 'obj1 is fragile and slippery'), ('strong1_s4', 'duplicate step'), ('precise1_s3', 'received object is never used'), ('precise1_s6', 'duplicate of own step'), ('big_s0', 'no agreed partner'), ('strong1_s6', 'duplicate of own step'), ('precise1_s5', 'received object is never used'), ('strong1_s1', 'no agreed partner'), ('strong1_s3', 'received object is never used'), ('small_s2', 'no agreed partner'), ('small_s3', 'object never arrives'), ('strong1_s5', 'received object is never used'), ('precise1_s2', 'no agreed partner'), ('strong1_s2', 'no agreed partner')]
+   실패: {'id': 'precise2_s0', 'fail': 'handoff_error', 'why': None, 'max_force': 9.2, 'lost': None}
+
+--- 라운드 2: 남은 물체 6 | 제안된 step 19 | 엣지 5 | 실행할 step 5
+   precise1_s1    PASS     {'do': 'handover', 'item': 'obj3', 'force': 6}
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj6', 'force': 5}
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj7', 'force': 30}
+   strong1_s3     LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 40}
+   precise2_s5    LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 6}
+   정리된 step: [('precise1_s0', 'fragile'), ('strong1_s0', 'obj2 is heavy and I am precise1, better suited for lighter tasks'), ('strong1_s1', 'obj3 is heavy and slippery,不适合我处理'), ('small_s1', 'fragile'), ('precise2_s3', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('precise2_s2', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise2_s1', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('small_s0', 'cycle'), ('precise1_s2', 'cycle')]
+   실패: {'id': 'precise1_s1', 'fail': 'handoff_error', 'why': None, 'max_force': 7.1, 'lost': None}
+
+--- 라운드 3: 남은 물체 6 | 제안된 step 17 | 엣지 4 | 실행할 step 5
+   precise1_s1    PASS     {'do': 'handover', 'item': 'obj3', 'force': 6}
+   precise2_s0    PASS     {'do': 'handover', 'item': 'obj0', 'force': 8}
+   precise2_s1    LOCAL    {'do': 'sort', 'item': 'obj6', 'force': 5}
+   strong1_s3     LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 40}
+   strong2_s3     LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 60}
+   정리된 step: [('precise1_s0', 'fragile object cannot be forcefully handed over'), ('strong1_s0', 'obj2 is heavy and better handled by strong1'), ('strong1_s1', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('small_s1', 'no agreed partner')]
+   실패: {'id': 'precise1_s1', 'fail': 'handoff_error', 'why': None, 'max_force': 7.1, 'lost': None}
+
+--- 라운드 4: 남은 물체 6 | 제안된 step 17 | 엣지 4 | 실행할 step 3
+   precise1_s1    PASS     {'do': 'handover', 'item': 'obj3', 'force': 6}
+   precise2_s1    LOCAL    {'do': 'sort', 'item': 'obj6', 'force': 5}
+   strong2_s1     LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 25}
+   정리된 step: [('strong1_s0', 'precise1 cannot handle heavy objects'), ('strong1_s1', 'precise1 cannot handle heavy and slippery objects'), ('strong1_s3', 'strong1 cannot sort obj3 as it is heavy and slippery'), ('precise1_s0', 'no agreed partner'), ('small_s1', 'no agreed partner'), ('precise2_s3', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('precise2_s2', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise2_s0', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('small_s0', 'cycle'), ('strong1_s4', 'cycle')]
+   실패: {'id': 'precise1_s1', 'fail': 'handoff_error', 'why': None, 'max_force': 7.3, 'lost': None}
+
+--- 라운드 5: 남은 물체 6 | 제안된 step 19 | 엣지 5 | 실행할 step 4
+   precise1_s0    PASS     {'do': 'handover', 'item': 'obj1', 'force': 4}
+   precise2_s0    LOCAL    {'do': 'sort', 'item': 'obj6', 'force': 5}
+   precise2_s1    PASS     {'do': 'handover', 'item': 'obj0', 'force': 8}
+   strong2_s3     LOCAL    {'do': 'sort', 'item': 'obj0', 'force': 60}
+   정리된 step: [('strong1_s0', "contradicts strong1's offer"), ('strong1_s4', "contradicts strong1's offer"), ('strong2_s0', 'tray would be over capacity'), ('small_s0', 'does not help task'), ('small_s1', 'cannot sort blue cube into reachable baskets'), ('precise1_s1', 'no agreed partner'), ('strong1_s2', 'cycle'), ('strong1_s3', 'cycle'), ('strong1_s5', 'cycle'), ('big_s0', 'cycle')]
+   실패: {'id': 'precise2_s1', 'fail': 'handoff_error', 'why': None, 'max_force': 8.9, 'lost': None}
+
+--- 라운드 6: 남은 물체 5 | 제안된 step 16 | 엣지 4 | 실행할 step 6
+   precise1_s1    PASS     {'do': 'handover', 'item': 'obj3', 'force': 6}
+   strong1_s4     LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 40}
+   big_s0         RECEIVE  {'do': 'go', 'dest': 'strong2', 'speed': 'fast'}
+   strong2_s0     PASS     {'do': 'load', 'item': 'obj0', 'force': 40, 'carrier': 'big'}
+   strong2_s1     PASS     {'do': 'handover', 'item': 'obj7', 'force': 30}
+   precise2_s2    LOCAL    {'do': 'sort', 'item': 'obj7', 'force': 4}
+   정리된 step: [('precise1_s0', 'obj1 is slippery and fragile, risk of dropping'), ('strong1_s0', 'obj1 is slippery and fragile, risk of breaking or dropping'), ('strong1_s1', 'obj2 is heavy, exceeds my grip force range'), ('strong1_s2', 'obj3 is heavy and slippery, exceeds my grip force range'), ('small_s0', 'small carrier cannot receive objects directly'), ('strong2_s3', 'duplicate of own step'), ('strong2_s2', 'received object is never used'), ('precise2_s0', 'no agreed partner')]
+   실패: {'id': 'precise1_s1', 'fail': 'handoff_error', 'why': None, 'max_force': 7.3, 'lost': None}
+
+--- 라운드 7: 남은 물체 5 | 제안된 step 21 | 엣지 5 | 실행할 step 4
+   strong1_s0     PASS     {'do': 'handover', 'item': 'obj1', 'force': 30}
+   strong1_s1     LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 50}
+   strong1_s2     LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 55}
+   precise1_s3    LOCAL    {'do': 'sort', 'item': 'obj1', 'force': 4}
+   정리된 step: [('precise1_s0', 'obj1 is slippery and fragile, risk of dropping or breaking'), ('big_s0', 'big has nothing to pass'), ('big_s1', 'obj2 is heavy, risk of dropping'), ('big_s2', 'obj3 already proposed by precise1'), ('small_s0', 'small cannot pick up objects'), ('strong1_s4', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('strong1_s3', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise1_s1', 'no agreed partner'), ('precise2_s0', 'no agreed partner'), ('strong2_s0', 'cycle'), ('strong2_s1', 'cycle'), ('precise2_s1', 'cycle'), ('precise2_s2', 'cycle'), ('big_s3', 'cycle')]
+   실패: {'id': 'strong1_s0', 'fail': 'force_limit', 'why': None, 'max_force': 30.6, 'lost': None}
+
+--- 라운드 8: 남은 물체 4 | 제안된 step 18 | 엣지 5 | 실행할 step 4
+   precise1_s0    PASS     {'do': 'handover', 'item': 'obj3', 'force': 4}
+   strong1_s0     PASS     {'do': 'handover', 'item': 'obj2', 'force': 30}
+   precise1_s2    LOCAL    {'do': 'sort', 'item': 'obj2', 'force': 8}
+   strong1_s3     LOCAL    {'do': 'sort', 'item': 'obj3', 'force': 40}
+   정리된 step: [('strong1_s1', 'strong1 cannot handover slippery obj3'), ('small_s0', 'small cannot pass an object it does not have'), ('small_s1', 'small cannot pass an object it does not have'), ('big_s1', 'big cannot sort into yellow basket'), ('precise2_s2', 'duplicate of own step'), ('strong2_s3', 'duplicate of own step'), ('precise2_s1', 'received object is never used'), ('strong2_s2', 'received object is never used'), ('precise2_s0', 'no agreed partner'), ('strong2_s0', 'no agreed partner'), ('strong2_s1', 'cycle'), ('big_s0', 'cycle')]
+   실패: {'id': 'precise1_s0', 'fail': 'handoff_error', 'why': None, 'max_force': 5.1, 'lost': None}
+
+결과 {'correct': 3, 'broken': 1, 'lost': 0, 'handoff': 7, 'reneg': 8, 'steps': 19357, 'score': -0.151} | 328초 | LLM {'calls': 904, 'in_tok': 779273, 'out_tok': 130253, 'sec': 5168.826896683, 'errors': 0}
