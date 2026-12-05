@@ -24,6 +24,15 @@ def desc(ep, n):
     return ep._desc(n).split(': ', 1)[-1]
 
 
+def phys(ep, n):
+    """색을 뺀 물리적 특징 (모양, 무게/미끄러움/깨짐). 색은 판마다 바구니 배치가 달라 일반화되지 않는다"""
+    return desc(ep, n).split(' ', 1)[-1]
+
+
+def fbucket(f):
+    return f"force~{5 * round(f / 5)}N" if isinstance(f, (int, float)) else f"force={f}"
+
+
 def tokens(text):
     return set(re.findall(r'[a-z]+', text.lower()))
 
@@ -41,31 +50,30 @@ def records(ep, plan, fb, F):
         if f is None: break
         r, ex = s['agent'], s['exec']
         if r in cda.CARRIERS:
-            cargo = '; '.join(desc(ep, n) for n in sorted(tray[r])) or 'empty'
+            cargo = '; '.join(sorted(phys(ep, n) for n in tray[r])) or 'empty'
             sit, step = f"{label(r)} | go {ex.get('speed')} | carrying: {cargo}", f"{label(r)} go {ex.get('speed')}"
+            spec = f"{label(r)} | go {ex.get('speed')} | carrying: {'; '.join(desc(ep, n) for n in sorted(tray[r])) or 'empty'}"
         else:
-            sit, step = f"{label(r)} | {ex['do']} | {desc(ep, ex['item'])} | force={ex.get('force')}", f"{label(r)} {ex['do']}"
-            if ex['do'] == 'sort':
-                sit += f" | baskets I reach: {', '.join(F[r]['baskets']) or 'none'}"
+            sit, step = f"{label(r)} | {ex['do']} | {phys(ep, ex['item'])} | {fbucket(ex.get('force'))}", f"{label(r)} {ex['do']}"
+            spec = f"{label(r)} | {ex['do']} | {desc(ep, ex['item'])} | force={ex.get('force')}"
         mf = f.get('max_force')
         if f['ok']:
-            res = 'OK' + (f" (contact {mf:.0f}N)" if mf else '')
+            res = short = 'OK' 
             if r in cda.ARMS:
                 for c in tray: tray[c].discard(ex['item'])
                 if ex['do'] == 'load' and ex.get('carrier') in tray: tray[ex['carrier']].add(ex['item'])
         else:
-            res = f"FAIL {f.get('fail')}" + (f": {f['why']}" if f.get('why') else '') + (f" (contact {mf:.0f}N)" if mf else '')
-            if f.get('lost'):
-                res += " lost " + '; '.join(desc(ep, n) for n in f['lost'])
+            short = f"FAIL {f.get('fail')}" + (f": {f['why']}" if f.get('why') else '') + (' (cargo fell off)' if f.get('lost') else '')
+            res = short + (f" (contact {mf:.0f}N)" if mf else '') + (" lost " + '; '.join(desc(ep, n) for n in f['lost']) if f.get('lost') else '')
             stop = (i, step, res)
-        out.append(dict(type='action', kinds=[kind(r)], sit=sit, res=res.split(' (contact')[0], ok=f['ok'], full=res))
+        out.append(dict(type='action', kinds=[kind(r)], sit=sit, res=short, ok=f['ok'], full=f"{spec} => {res}"))
         chains.setdefault(s['item'], []).append((r, step, f['ok'], res))
     for item, ch in chains.items():                      # 조합 경험: 한 물체를 두 로봇 이상이 다룬 경우
         if len({c[0] for c in ch}) < 2: continue
         bad = next((c for c in ch if not c[2]), None)
         if not bad and len(ch) < total[item]: continue    # 끝까지 실행되지 않아 결과를 모름
         out.append(dict(type='composition', kinds=sorted({kind(c[0]) for c in ch}),
-                        sit=f"{desc(ep, item)}: " + ' -> '.join(c[1] for c in ch),
+                        sit=f"{phys(ep, item)}: " + ' -> '.join(c[1] for c in ch),
                         res=f"FAIL at {bad[1]}" if bad else 'OK', ok=not bad))
     if fb:                                               # 계획 경험: 라운드 전체
         n_go = sum(1 for s in plan if s['exec'].get('do') == 'go')
@@ -143,7 +151,7 @@ def run_episode(sk, seed, cond, mem, Episode, select=None):
         recs = records(ep, res['plan'], fb, res['facts'])
         for e in recs:
             if e['type'] == 'action' and not e['ok']:
-                line = f"{e['sit']} => {e['full']}"
+                line = e['full']
                 if line in recent: recent.remove(line)
                 recent.append(line)
             if mem is not None: mem.add(e)

@@ -1,7 +1,8 @@
 import json, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-URL, MODEL = 'http://localhost:11434/api/chat', 'qwen2.5:32b'
+import os
+URL, MODEL = os.environ.get('OLLAMA_URL', 'http://localhost:11434/api/chat'), 'qwen2.5:32b'
 STATS = dict(calls=0, in_tok=0, out_tok=0, sec=0.0, errors=0)
 
 def chat(system, user, temperature=0.2, retries=2):
