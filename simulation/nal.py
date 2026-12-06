@@ -107,11 +107,46 @@ class Memory:
 
     @staticmethod
     def text(m):
+        if m['type'] == 'lesson': return f"[lesson] {m['sit']}"
         return f"[{m['type']}] {m['sit']} => " + ', '.join(f"{k} x{v}" for k, v in m['res'].items())
 
+    def lessons(self):
+        """행동 경험을 물리 특징별로 모아 '누가 하면 몇 번 중 몇 번 성공'으로 만든다 (숫자는 전부 메모리에서 계산)"""
+        pick, drive, out = {}, {}, []
+        for m in self.items:
+            if m['type'] != 'action': continue
+            p = m['sit'].split(' | ')
+            if len(p) < 3: continue
+            ok = sum(v for k, v in m['res'].items() if k.startswith('OK'))
+            bad = {k[5:]: v for k, v in m['res'].items() if k.startswith('FAIL') and 'plan_error' not in k}
+            if 'carrier' in p[0]:
+                for tags in {c[c.index('['):] for c in p[2].split('; ') if '[' in c}:
+                    d = drive.setdefault(tags, {}).setdefault(p[1].split()[-1], [0, 0, 0])
+                    d[0] += ok; d[1] += sum(bad.values()); d[2] = max(d[2], m['t'])
+            elif '[' in p[2]:
+                d = pick.setdefault(p[2][p[2].index('['):], {}).setdefault(p[0], [0, {}, 0])
+                d[0] += ok; d[2] = max(d[2], m['t'])
+                for k, v in bad.items(): d[1][k] = d[1].get(k, 0) + v
+        for tags, by in pick.items():
+            parts, a, b, t = [], 0, 0, 0
+            for who in ('precise arm', 'strong arm'):
+                ok, bad, tt = by.get(who, (0, {}, 0)); n = ok + sum(bad.values())
+                if not n: continue
+                parts.append(f"a {who} succeeded {ok} of {n} times" + (f" (failures: {max(bad, key=bad.get)})" if bad else ''))
+                a, b, t = a + ok, b + n - ok, max(t, tt)
+            if parts:
+                out.append(dict(type='lesson', kinds=['precise', 'strong'], res={'OK': a, 'FAIL': b}, t=t,
+                                sit=f"Picking up a {tags} object: " + '; '.join(parts)))
+        for tags, by in drive.items():
+            parts = [f"driving {sp} it kept the cargo {by[sp][0]} of {by[sp][0] + by[sp][1]} times" for sp in ('slow', 'fast') if sp in by and by[sp][0] + by[sp][1]]
+            if parts:
+                out.append(dict(type='lesson', kinds=['carrier'], res={'OK': sum(v[0] for v in by.values()), 'FAIL': sum(v[1] for v in by.values())},
+                                t=max(v[2] for v in by.values()), sit=f"A carrier with a {tags} object on its tray: " + '; '.join(parts)))
+        return out
+
     def candidates(self, r, words):
-        """규칙 검색: 같은 종류의 로봇이 겪은 경험 중 지금 상황과 단어가 많이 겹치는 순 (동점이면 최근 것)"""
-        pool = [m for m in self.items if kind(r) in m['kinds']]
+        """규칙 검색: 이 로봇에 해당하는 교훈 중 지금 상황과 단어가 많이 겹치는 순 (동점이면 최근 것)"""
+        pool = [m for m in self.lessons() if kind(r) in m['kinds']]
         pool.sort(key=lambda m: (len(tokens(m['sit']) & words), m['t']), reverse=True)
         return pool[:K_CAND]
 
@@ -143,6 +178,10 @@ def run_episode(sk, seed, cond, mem, Episode, select=None):
                 if idx:
                     parts.append("From the memory of earlier episodes:\n" + '\n'.join('- ' + Memory.text(cands[i]) for i in idx))
             if parts: exps[r] = '\n\n'.join(parts)
+        shown = []
+        for p in picked.values():
+            shown += [p['cands'][i] for i in p['chosen'] if p['cands'][i] not in shown]
+        if shown: exps['_graph'] = "From the memory of earlier episodes:\n" + '\n'.join('- ' + x for x in shown[:8])
         before = ep.score()
         res = cda.negotiate(ep, exps)
         fb = ep.execute(res['plan']) if res['plan'] else []
@@ -188,11 +227,14 @@ if __name__ == '__main__':
     ap.add_argument('--cond', required=True, choices=['base', 'fb', 'rand', 'rule'])
     ap.add_argument('--seeds', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--mem-init')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     ep_path, rd_path = os.path.join(a.out, 'episodes.jsonl'), os.path.join(a.out, 'rounds.jsonl')
     seen = {json.loads(l)['seed'] for l in open(ep_path)} if os.path.exists(ep_path) else set()   # 이어서 실행
     mem = Memory(os.path.join(a.out, 'memory.json')) if a.cond in ('rand', 'rule') else None
+    if mem is not None and not mem.items and a.mem_init:
+        d = json.load(open(a.mem_init)); mem.items, mem.t = d['items'], d['t']
     sk = Skills(SimEnv()); sk.verbose = False
     for seed in parse_seeds(a.seeds):
         if seed in seen: continue

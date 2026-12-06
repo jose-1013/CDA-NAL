@@ -387,7 +387,7 @@ def schedule(nodes, edges, extra, prov):
     return out
 
 
-def stage4(ep, nodes, edges, offers, F, prov):
+def stage4(ep, nodes, edges, offers, F, prov, exp=None):
     lines = [f"{n['id']} | {n['agent']} | {n['type']} | {ep._desc(n['item'])} | target={n['target']} | exec={n['exec']}"
              + (f" | answered NO: {n['no']}" if n.get('no') else '') for n in active(nodes)]
     elines = [f"{e['id']}: {e['src']} -> {e['dst']} (agreed by both)" for e in edges]
@@ -395,7 +395,7 @@ def stage4(ep, nodes, edges, offers, F, prov):
               f"cannot {offers[r].get('cannot_do', [])}; intends {offers[r].get('intends', [])}" for r in ROBOTS]
     ans = llm.chat(f"Task for the whole team: {TASK}\n\n{ROSTER}\n\n{ARM_RULES}\n\n{CARRIER_RULES}\n\n{GRAPH_NOTE}\n\n{GRAPH}",
                    "Offers:\n" + '\n'.join(olines) + "\n\nSteps:\n" + ('\n'.join(lines) or '(none)') +
-                   "\n\nTransfer edges:\n" + ('\n'.join(elines) or '(none)')) if active(nodes) else {}
+                   "\n\nTransfer edges:\n" + ('\n'.join(elines) or '(none)') + exp_text(exp)) if active(nodes) else {}
     byid = {n['id']: n for n in nodes}
     extra = []
     agreed = {x for e in edges if e['status'] == 'active' for x in (e['src'], e['dst'])}
@@ -430,7 +430,7 @@ def negotiate(ep, experiences=None):
     offers, errs, obs, F = stage1(ep, experiences)
     nodes = stage2(ep, offers, obs, F, experiences, prov)
     edges = stage3(ep, nodes, offers, obs, F, experiences, prov)
-    plan, coverage = stage4(ep, nodes, edges, offers, F, prov)
+    plan, coverage = stage4(ep, nodes, edges, offers, F, prov, (experiences or {}).get('_graph'))
     return dict(plan=plan, offers=offers, nodes=nodes, edges=edges, coverage=coverage, prov=prov, facts=F)
 
 
