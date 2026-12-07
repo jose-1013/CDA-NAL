@@ -6,13 +6,13 @@
 평가: python mappo.py --mode eval --select mappo --seeds 5000-5029 --out runs3/eval_mappo --mem M.json --policy runs3/mappo/policy.pt
       (--select rule | rand 도 같은 방식, 메모리는 판마다 M.json에서 다시 읽어 고정)
 """
-import argparse, copy, fcntl, glob, json, math, os, random, time, traceback
+import argparse, copy, fcntl, glob, json, math, os, random, re, time, traceback
 import torch, torch.nn as nn
 import llm, cda, nal
 
 K = nal.K_PICK
-D_C, D_S, D_G = 19, 15, 13
-GAMMA, LAM, CLIP, EPOCHS, LR, ENT, BATCH_EP = 1.0, 0.95, 0.2, 4, 5e-4, 0.02, 8
+D_C, D_S, D_G = 15, 15, 13
+GAMMA, LAM, CLIP, EPOCHS, LR, ENT, BATCH_EP = 1.0, 0.95, 0.2, 6, 1e-3, 0.01, 8
 FAILS = ('handoff_error', 'force_limit')
 TAGS = ('heavy', 'slippery', 'fragile')
 
@@ -22,16 +22,19 @@ def fail_vec(f):
     return [float(f == FAILS[0]), float(f == FAILS[1]), float(f is not None and f not in FAILS)]
 
 
-def cand_feats(m, mem, words, i):
-    ok = sum(v for k, v in m['res'].items() if k.startswith('OK') or k == 'all OK')
-    bad = sum(m['res'].values()) - ok
-    keys = ' '.join(m['res'])
-    return ([float(m['type'] == t) for t in ('action', 'composition', 'plan')]
-            + [math.log1p(ok) / 3, math.log1p(bad) / 3, bad / max(1, ok + bad)]
-            + [(mem.t - m['t']) / max(1, mem.t), len(nal.tokens(m['sit']) & words) / 10, i / nal.K_CAND]
-            + [float(FAILS[0] in keys), float(FAILS[1] in keys), float('FAIL' in keys)]
-            + [float(t in m['sit']) for t in TAGS]
-            + [float(d in m['sit']) for d in (' sort', ' load', ' handover', ' go ')])
+def tagset(text):
+    return text[text.index('['):text.index(']') + 1] if '[' in text and ']' in text else ''
+
+
+def cand_feats(m, mem, words, i, mine):
+    """교훈 하나의 특징. mine: 이 로봇이 지금 다룰 수 있는 물체들의 특징 문자열 목록 (예: '[heavy, slippery]')"""
+    ok, bad = m['res'].get('OK', 0), m['res'].get('FAIL', 0)
+    rates = [int(x) / max(1, int(y)) for x, y in re.findall(r'(\d+) of (\d+) times', m['sit'])] or [1.0]
+    tg = tagset(m['sit'])
+    return ([bad / max(1, ok + bad), math.log1p(ok + bad) / 4, max(rates) - min(rates), min(rates)]
+            + [float('handoff_error' in m['sit']), float('force_limit' in m['sit']), float('carrier' in m['sit'])]
+            + [float(t in tg) for t in TAGS + ('normal',)]
+            + [sum(x == tg for x in mine) / 4, len(nal.tokens(m['sit']) & words) / 10, i / nal.K_CAND, (mem.t - m['t']) / max(1, mem.t)])
 
 
 def tag_counts(ep, names, div):
@@ -142,13 +145,18 @@ def episode(sk, seed, mem, select, Episode, net=None, greedy=False):
             if select == 'rand':   idx = sorted(rng.sample(range(len(cands)), min(K, len(cands))))
             elif select == 'rule' or len(cands) <= K: idx = list(range(min(K, len(cands))))
             else:
-                c, s = [cand_feats(m, mem, words, i) for i, m in enumerate(cands)], state_feats(ep, r, rnd, F0, ctx, mem)
+                mine = [tagset(nal.desc(ep, n)) for n in (F0[r]['items'] if r in cda.ARMS else ep.pending())]
+                c, s = [cand_feats(m, mem, words, i, mine) for i, m in enumerate(cands)], state_feats(ep, r, rnd, F0, ctx, mem)
                 with torch.no_grad(): idx, lp, _ = pl(net.scores(c, s), greedy=greedy)
                 decs.append(dict(c=c, s=s, a=idx, lp=float(lp)))
             picked[r] = dict(cands=[nal.Memory.text(m) for m in cands], chosen=idx)
             if idx:
                 parts.append("From the memory of earlier episodes:\n" + '\n'.join('- ' + nal.Memory.text(cands[i]) for i in idx))
             if parts: exps[r] = '\n\n'.join(parts)
+        shown = []
+        for p in picked.values():
+            shown += [p['cands'][i] for i in p['chosen'] if p['cands'][i] not in shown]
+        if shown: exps['_graph'] = "From the memory of earlier episodes:\n" + '\n'.join('- ' + x for x in shown[:8])
         res = cda.negotiate(ep, exps)
         fb = ep.execute(res['plan']) if res['plan'] else []
         failed = bool(fb) and not fb[-1]['ok']

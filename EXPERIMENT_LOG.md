@@ -20,3 +20,6 @@
 - 결론: 학습되지 않음(평균이 fb와 같음). 12/6 15시에 중단. 정책은 runs3/mappo/policy.pt, 판별 기록은 w0/, w1/, 학습 데이터는 used/
 
 ## runs4/ (12/6~) 메모리 v3: 누적 통계를 비교 문장(lesson)으로 제시 + Stage 4에도 전달. 40판 시험
+- runs4 결과 (같은 40판, seed 200-239): base 0.406 / fb 0.472 / rand(v3) 0.593 / rule(v3) 0.650. rule(v3)-fb +0.177 (28승 12패).
+  정밀 팔의 [heavy, slippery] 집기 시도: base 3.42, fb 2.55, rand 1.70, rule 1.10 (판당)
+## runs5/ (12/7 11시~) MAPPO 재학습. 메모리 v3(lesson), 후보 중 3개 선택, GPU 2장
