@@ -1,0 +1,6 @@
+nohup: ignoring input
+pybullet build time: Jan 29 2025 23:17:20
+{"correct": 2, "broken": 1, "lost": 0, "handoff": 7, "reneg": 8, "steps": 19541, "score": -0.276, "seed": 5063, "cond": "base", "rounds": 8, "sec": 342, "llm_calls": 143, "out_tok": 21950, "mem": 0, "fails": {"handoff_error": 7, "force_limit": 1}}
+{"correct": 4, "broken": 0, "lost": 0, "handoff": 7, "reneg": 7, "steps": 31626, "score": 0.02, "seed": 5065, "cond": "base", "rounds": 8, "sec": 316, "llm_calls": 147, "out_tok": 20000, "mem": 0, "fails": {"handoff_error": 7}}
+{"correct": 7, "broken": 1, "lost": 0, "handoff": 0, "reneg": 2, "steps": 20653, "score": 0.73, "seed": 5067, "cond": "base", "rounds": 5, "sec": 188, "llm_calls": 91, "out_tok": 11882, "mem": 0, "fails": {"item not available": 1, "force_limit": 1}}
+{"correct": 8, "broken": 0, "lost": 0, "handoff": 0, "reneg": 0, "steps": 27579, "score": 0.963, "seed": 5069, "cond": "base", "rounds": 3, "sec": 138, "llm_calls": 56, "out_tok": 8151, "mem": 0, "fails": {}}

@@ -1,0 +1,3 @@
+{"correct": 7, "broken": 0, "lost": 0, "handoff": 0, "reneg": 1, "steps": 60084, "score": 0.77, "seed": 5064, "cond": "base", "rounds": 8, "sec": 376, "llm_calls": 157, "out_tok": 21137, "mem": 0, "fails": {"unreachable": 1}}
+{"correct": 5, "broken": 1, "lost": 0, "handoff": 7, "reneg": 8, "steps": 48135, "score": 0.061, "seed": 5066, "cond": "base", "rounds": 8, "sec": 367, "llm_calls": 157, "out_tok": 21176, "mem": 0, "fails": {"handoff_error": 7, "force_limit": 1}}
+{"correct": 4, "broken": 0, "lost": 0, "handoff": 5, "reneg": 6, "steps": 25876, "score": 0.128, "seed": 5068, "cond": "base", "rounds": 8, "sec": 345, "llm_calls": 138, "out_tok": 20505, "mem": 0, "fails": {"item not available": 1, "handoff_error": 5}}
